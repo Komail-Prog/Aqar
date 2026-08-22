@@ -1,0 +1,34 @@
+@"
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data (managed outside git)
+data/raw/
+data/interim/
+data/processed/
+*.csv
+*.xlsx
+
+# Models (heavy binaries)
+models/*.pkl
+models/*.joblib
+
+# Environment secrets
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Keep folder structure
+!**/.gitkeep
+"@ | Out-File -FilePath .gitignore -Encoding utf8
