@@ -1,4 +1,4 @@
-# 🏘️ Aqar — Saudi Real Estate Price Prediction
+#  Aqar — Saudi Real Estate Price Prediction
 
 نموذج machine learning يتنبأ بأسعار العقارات السعودية من بيانات صفقات وزارة العدل المفتوحة (data.gov.sa)، مع prediction service إنتاجية مغلّفة بـDocker.
 
