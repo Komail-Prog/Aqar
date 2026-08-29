@@ -1,8 +1,8 @@
 # 🏘️ Aqar — Saudi Real Estate Price Prediction
 
-نموذج تعلّم آلي يتنبأ بأسعار العقارات السعودية من بيانات صفقات وزارة العدل المفتوحة، مع خدمة تنبؤ إنتاجية مغلّفة بـDocker.
+نموذج machine learning يتنبأ بأسعار العقارات السعودية من بيانات صفقات وزارة العدل المفتوحة (data.gov.sa)، مع prediction service إنتاجية مغلّفة بـDocker.
 
-> An end-to-end ML project predicting Saudi real estate prices from official Ministry of Justice open data (data.gov.sa), with a production-ready containerized prediction service.
+> An end-to-end ML project predicting Saudi real estate prices from official Ministry of Justice open data, with a production-ready containerized prediction service.
 
 ---
 
@@ -10,24 +10,24 @@
 
 | | |
 |---|---|
-| **البيانات** | 410,768 صفقة (8 أرباع) → 391,259 بعد التنظيف |
-| **النموذج** | LightGBM مضبوط (R²=0.76، MAPE=52%) |
-| **الميزات** | الموقع (منطقة/مدينة/حي)، المساحة، النوع، الزمن |
-| **الخدمة** | FastAPI + Docker + 6 اختبارات pytest |
+| **Dataset** | 410,768 صفقة (8 quarters) → 391,259 بعد الـcleaning |
+| **Model** | LightGBM (tuned) — R²=0.76، MAPE=52% على الـtest |
+| **Features** | الموقع (region/city/district)، المساحة، النوع، الزمن |
+| **Service** | FastAPI + Docker + 6 pytest tests |
 
 ---
 
 ## 🔬 ما يميّز المشروع
 
-مبني بمنهجية عالم بيانات، كل قرار موثّق في `docs/dev-log/`:
+مبني بمنهجية data scientist، كل قرار موثّق:
 
-- **EDA تحليلي:** توزيع log-normal، فرز الشواذ (رمزي مقابل مشروع)، تحليل زمني وجغرافي.
-- **تنظيف موثّق:** قاعدة مركّبة للشواذ، معالجة غير متناظرة، تراجع وتصحيح موثّق.
-- **هندسة ميزات:** target encoding للتعدّدية العالية (6,788 حياً)، منع تسريب الهدف، تحويل log.
-- **نمذجة صارمة:** تقسيم ثلاثي، ترميز بعد التقسيم، مقارنة نماذج، ضبط، إعادة إنتاجية مثبتة.
-- **تحليل أخطاء صادق:** تشريح حسب النوع/الحجم.
-- **تفسير SHAP:** الموقع والمساحة يهيمنان.
-- **MLOps:** FastAPI، اختبارات، حاوية Docker مختبرة.
+- **EDA:** اكتشاف توزيع log-normal، فرز الـoutliers (رمزي مقابل مشروع)، تحليل زمني وجغرافي.
+- **Cleaning موثّق:** قاعدة مركّبة للـoutliers (سعر/م² *و* سعر مطلق)، معالجة غير متناظرة، تراجع وتصحيح موثّق.
+- **Feature engineering:** target encoding للـhigh cardinality (6,788 حياً)، منع الـtarget leakage (استبعاد price_per_m2)، الـlog transform للـtarget.
+- **Modeling صارم:** train/validation/test split، الترميز بعد الـsplit (منع leakage)، مقارنة models، hyperparameter tuning، reproducibility مثبتة.
+- **Error analysis صادق:** تشريح الأداء حسب النوع/الحجم — قوي في الـbulk (median 17-24%)، ضعيف في ذيول نادرة.
+- **SHAP interpretation:** الموقع والمساحة يهيمنان (تحقّق منطقية النموذج).
+- **MLOps:** FastAPI service، behavioral tests، Docker container مختبرة.
 
 ---
 
@@ -51,7 +51,7 @@ docker run -d -p 8000:8000 --name aqar aqar-api
 
 ثم افتح `http://127.0.0.1:8000/docs`
 
-مثال تنبؤ:
+مثال prediction:
 
 ```json
 POST /predict
@@ -69,34 +69,25 @@ POST /predict
 
 ```
 Aqar/
-├── data/          # غير مرفوعة (.gitignore)
-├── notebooks/     # 01-07: التحليل والنمذجة
+├── data/          
+├── notebooks/     # 01-07: analysis & modeling
 ├── src/
-│   ├── data/      # استكشاف
-│   └── api/       # خدمة FastAPI
-├── tests/         # اختبارات pytest
-├── models/        # غير مرفوعة (.gitignore)
-├── docs/
-│   ├── dev-log/   # الدفتر الهندسي
-│   └── MODEL_CARD.md
+│   ├── data/      # exploration
+│   └── api/       # FastAPI service
+├── tests/         # pytest
+├── models/        # غير مرفوعة (gitignored)
 ├── Dockerfile
 └── requirements.txt
 ```
 
 ---
 
-## 📓 الدفتر الهندسي
-
-كل مرحلة موثّقة في `docs/dev-log/` بالقرارات وبدائلها المرفوضة والدروس — يوثّق لماذا كل قرار.
-
----
-
 ## ⚠️ ملاحظة
 
-نموذج تعليمي/استعراضي. تقدير إرشادي فقط، ليس بديلاً عن تقييم معتمد. راجع `docs/MODEL_CARD.md`.
+نموذج تعليمي/استعراضي. تقدير إرشادي فقط، ليس بديلاً عن تقييم عقاري معتمد.
 
 ---
 
-## 🛠️ التقنيات
+## 🛠️ Tech Stack
 
 Python 3.13 · pandas · scikit-learn · LightGBM · XGBoost · SHAP · FastAPI · Docker · pytest
