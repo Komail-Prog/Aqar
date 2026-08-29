@@ -32,3 +32,8 @@ Thumbs.db
 # Keep folder structure
 !**/.gitkeep
 "@ | Out-File -FilePath .gitignore -Encoding utf8
+# Personal engineering log (interview prep, kept private)
+docs/dev-log/
+
+# Personal docs (engineering log + model card, kept private)
+docs/
